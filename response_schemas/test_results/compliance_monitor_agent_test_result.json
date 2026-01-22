@@ -1,0 +1,38 @@
+{
+  "agent_name": "Compliance Monitor Agent",
+  "agent_id": "6971e7c5d6d0dcaec1119e5d",
+  "test_message": "Review call transcript: 'Agent: This is a Mini-Miranda disclosure. Customer: I cannot pay now. Agent: When can you make payment? Customer: Next week. Agent: Can you commit to Rs. 10,000 on March 1st?' Flag any compliance issues.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-22T09:09:40.728518",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "call_id": "call_review_001",
+      "compliance_status": "Yellow",
+      "mini_miranda_compliant": false,
+      "violations_detected": [
+        {
+          "type": "Mini-Miranda Disclosure",
+          "severity": "Minor",
+          "description": "Mini-Miranda was referenced, but the agent did not state the full disclosure, including proper identification, company name, and that information will be used for debt collection.",
+          "timestamp": "start_of_call"
+        }
+      ],
+      "harassment_indicators": [],
+      "pii_exposure_risks": [],
+      "requires_supervisor_review": false,
+      "recommended_actions": [
+        "Coach agent to provide the full Mini-Miranda disclosure as per RBI compliance requirements, including their name, company identity, and the purpose of the call.",
+        "Monitor future calls for consistent and correct Mini-Miranda practices."
+      ],
+      "compliance_score": 85
+    },
+    "metadata": {
+      "agent_name": "Compliance Monitor Agent",
+      "timestamp": "2024-06-14T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"call_id\": \"call_review_001\",\n    \"compliance_status\": \"Yellow\",\n    \"mini_miranda_compliant\": false,\n    \"violations_detected\": [\n      {\n        \"type\": \"Mini-Miranda Disclosure\",\n        \"severity\": \"Minor\",\n        \"description\": \"Mini-Miranda was referenced, but the agent did not state the full disclosure, including proper identification, company name, and that information will be used for debt collection.\",\n        \"timestamp\": \"start_of_call\"\n      }\n    ],\n    \"harassment_indicators\": [],\n    \"pii_exposure_risks\": [],\n    \"requires_supervisor_review\": false,\n    \"recommended_actions\": [\n      \"Coach agent to provide the full Mini-Miranda disclosure as per RBI compliance requirements, including their name, company identity, and the purpose of the call.\",\n      \"Monitor future calls for consistent and correct Mini-Miranda practices.\"\n    ],\n    \"compliance_score\": 85\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance Monitor Agent\",\n    \"timestamp\": \"2024-06-14T12:00:00Z\"\n  }\n}"
+}

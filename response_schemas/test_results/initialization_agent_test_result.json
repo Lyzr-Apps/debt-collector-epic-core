@@ -1,0 +1,29 @@
+{
+  "agent_name": "Initialization Agent",
+  "agent_id": "6971e78ad6d0dcaec1119e4d",
+  "test_message": "Initialize collection run for today. Fetch all overdue accounts from CRM and apply eligibility filters for 8AM-7PM calling window, DND exclusions, and frequency caps.",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-22T09:09:25.531258",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "eligible_customers": [],
+      "total_fetched": "0",
+      "total_eligible": "0",
+      "filtered_out": {
+        "dnd": "0",
+        "time_window": "0",
+        "frequency_cap": "0",
+        "exclusions": "0"
+      },
+      "campaign_ready": false
+    },
+    "metadata": {
+      "agent_name": "Initialization Agent",
+      "timestamp": "2024-06-08T04:43:05.505Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"eligible_customers\": [],\n    \"total_fetched\": \"0\",\n    \"total_eligible\": \"0\",\n    \"filtered_out\": {\n      \"dnd\": \"0\",\n      \"time_window\": \"0\",\n      \"frequency_cap\": \"0\",\n      \"exclusions\": \"0\"\n    },\n    \"campaign_ready\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Initialization Agent\",\n    \"timestamp\": \"2024-06-08T04:43:05.505Z\"\n  }\n}"
+}

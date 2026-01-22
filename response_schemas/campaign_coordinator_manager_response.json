@@ -1,0 +1,71 @@
+{
+  "agent_name": "Campaign Coordinator Manager",
+  "agent_id": "6971e80ed6d0dcaec1119e74",
+  "agent_purpose": "manager",
+  "description": "Manager agent that orchestrates voice collection, compliance monitoring, and sentiment analysis workflows. Returns structured JSON with campaign coordination results.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "campaign_id": "string",
+      "coordinated_agents": [
+        {
+          "agent": "string",
+          "status": "string",
+          "calls_made": "number",
+          "additional_data": {}
+        }
+      ],
+      "calls_initiated": "number",
+      "calls_completed": "number",
+      "workflow_status": "string",
+      "flags_detected": [
+        "any"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "campaign_id": "CAMP_20240613_001",
+      "coordinated_agents": [
+        {
+          "agent": "Voice Collection Agent",
+          "status": "in_progress",
+          "calls_made": 0,
+          "additional_data": {}
+        },
+        {
+          "agent": "Compliance Monitor Agent",
+          "status": "in_progress",
+          "violations_flagged": 0,
+          "additional_data": {}
+        },
+        {
+          "agent": "Sentiment Analyzer Agent",
+          "status": "in_progress",
+          "analysis_complete": false,
+          "additional_data": {}
+        }
+      ],
+      "calls_initiated": 0,
+      "calls_completed": 0,
+      "workflow_status": "in_progress",
+      "flags_detected": []
+    },
+    "metadata": {
+      "agent_name": "Campaign Coordinator Manager",
+      "timestamp": "2024-06-13T17:28:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T09:09:27.683583",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "raw_text": "```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"campaign_id\": \"CAMP_20240610_001\",\n    \"coordinated_agents\": [\n      {\n        \"agent\": \"Voice Collection Agent\",\n        \"status\": \"in_progress\",\n        \"calls_made\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Compliance Monitor Agent\",\n        \"status\": \"in_progress\",\n        \"violations_flagged\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Sentiment Analyzer Agent\",\n        \"status\": \"in_progress\",\n        \"analysis_complete\": false,\n        \"additional_data\": {}\n      }\n    ],\n    \"calls_initiated\": 5,\n    \"calls_completed\": 0,\n    \"workflow_status\": \"in_progress\",\n    \"flags_detected\": []\n  },\n  \"metadata\": {\n    \"agent_name\": \"Campaign Coordinator Manager\",\n    \"timestamp\": \"2024-06-10T00:00:00Z\"\n  }\n}\n```"
+  },
+  "test_passed": false
+}

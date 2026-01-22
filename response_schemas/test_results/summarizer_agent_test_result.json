@@ -1,0 +1,41 @@
+{
+  "agent_name": "Summarizer Agent",
+  "agent_id": "6971e82cd6d0dcaec1119e7b",
+  "test_message": "Process call results: Customer agreed to pay Rs. 10,000 on March 1st via UPI. Extract disposition code, PTP details, and prepare CRM update payload.",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-22T09:09:51.075963",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "call_id": "<to_be_filled_by_system>",
+      "customer_id": "<to_be_filled_by_system>",
+      "disposition_code": "PTP_Secured",
+      "ptp_details": {
+        "amount": 10000,
+        "date": "2024-03-01T00:00:00+05:30",
+        "method": "UPI",
+        "confirmed": true
+      },
+      "delinquency_reason": "",
+      "customer_notes": "Customer agreed to pay Rs. 10,000 on March 1st via UPI.",
+      "crm_update_status": "Pending",
+      "callback_scheduled": false,
+      "callback_datetime": null,
+      "follow_up_actions": [
+        {
+          "action_type": "Set payment reminder",
+          "due_date": "2024-03-01T00:00:00+05:30",
+          "priority": "High"
+        }
+      ],
+      "data_quality_score": 100
+    },
+    "metadata": {
+      "agent_name": "Summarizer Agent",
+      "timestamp": "2024-06-14T00:00:00+05:30"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"call_id\": \"<to_be_filled_by_system>\",\n    \"customer_id\": \"<to_be_filled_by_system>\",\n    \"disposition_code\": \"PTP_Secured\",\n    \"ptp_details\": {\n      \"amount\": 10000,\n      \"date\": \"2024-03-01T00:00:00+05:30\",\n      \"method\": \"UPI\",\n      \"confirmed\": true\n    },\n    \"delinquency_reason\": \"\",\n    \"customer_notes\": \"Customer agreed to pay Rs. 10,000 on March 1st via UPI.\",\n    \"crm_update_status\": \"Pending\",\n    \"callback_scheduled\": false,\n    \"callback_datetime\": null,\n    \"follow_up_actions\": [\n      {\n        \"action_type\": \"Set payment reminder\",\n        \"due_date\": \"2024-03-01T00:00:00+05:30\",\n        \"priority\": \"High\"\n      }\n    ],\n    \"data_quality_score\": 100\n  },\n  \"metadata\": {\n    \"agent_name\": \"Summarizer Agent\",\n    \"timestamp\": \"2024-06-14T00:00:00+05:30\"\n  }\n}"
+}

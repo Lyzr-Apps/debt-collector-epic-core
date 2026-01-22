@@ -1,0 +1,76 @@
+{
+  "agent_name": "Voice Collection Agent",
+  "agent_id": "6971e7a8d6d0dcaec1119e55",
+  "agent_purpose": "custom",
+  "description": "Executes voice collection calls with RPC verification and PTP capture",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "call_id": "string",
+      "customer_id": "string",
+      "call_outcome": "string",
+      "rpc_verified": "boolean",
+      "ptp_details": {
+        "amount": "number",
+        "date": "string",
+        "method": "string"
+      },
+      "payment_link_sent": "boolean",
+      "self_termination_reason": "null",
+      "call_duration_seconds": "number",
+      "next_action": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "call_id": "CALL-LN123456-001",
+      "customer_id": "LN123456",
+      "call_outcome": "PTP_Secured",
+      "rpc_verified": true,
+      "ptp_details": {
+        "amount": 15000,
+        "date": "2024-07-15",
+        "method": "UPI Payment"
+      },
+      "payment_link_sent": true,
+      "self_termination_reason": null,
+      "call_duration_seconds": 417,
+      "next_action": "Monitor for payment on 2024-07-15. Schedule follow-up if not received."
+    },
+    "metadata": {
+      "agent_name": "Voice Collection Agent",
+      "timestamp": "2024-07-06T10:03:22+05:30"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T09:09:35.152910",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "call_id": "CALL-LN123456-001",
+      "customer_id": "LN123456",
+      "call_outcome": "PTP_Secured",
+      "rpc_verified": true,
+      "ptp_details": {
+        "amount": 15000,
+        "date": "2024-07-15",
+        "method": "UPI Payment"
+      },
+      "payment_link_sent": true,
+      "self_termination_reason": null,
+      "call_duration_seconds": 417,
+      "next_action": "Monitor for payment on 2024-07-15. Schedule follow-up if not received."
+    },
+    "metadata": {
+      "agent_name": "Voice Collection Agent",
+      "timestamp": "2024-07-06T10:03:22+05:30"
+    }
+  },
+  "test_passed": true
+}

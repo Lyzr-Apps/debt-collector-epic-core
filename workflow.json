@@ -1,0 +1,172 @@
+{
+  "workflow_name": "AI Debt Collection System",
+  "description": "Multi-agent debt collection system with RBI compliance, voice collection, and automated monitoring",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "initialization_agent",
+      "type": "Agent",
+      "label": "Initialization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e78ad6d0dcaec1119e4d",
+      "position": { "x": 300, "y": 200 }
+    },
+    {
+      "id": "campaign_coordinator",
+      "type": "Agent",
+      "label": "Campaign Coordinator Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6971e80ed6d0dcaec1119e74",
+      "is_manager": true,
+      "managed_agents": [
+        "6971e7a8d6d0dcaec1119e55",
+        "6971e7c5d6d0dcaec1119e5d",
+        "6971e7e21d92f5e2dd22c48a"
+      ],
+      "position": { "x": 500, "y": 200 }
+    },
+    {
+      "id": "voice_collection",
+      "type": "Agent",
+      "label": "Voice Collection Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e7a8d6d0dcaec1119e55",
+      "is_sub_agent": true,
+      "position": { "x": 500, "y": 350 }
+    },
+    {
+      "id": "compliance_monitor",
+      "type": "Agent",
+      "label": "Compliance Monitor Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e7c5d6d0dcaec1119e5d",
+      "is_sub_agent": true,
+      "position": { "x": 650, "y": 350 }
+    },
+    {
+      "id": "sentiment_analyzer",
+      "type": "Agent",
+      "label": "Sentiment Analyzer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e7e21d92f5e2dd22c48a",
+      "is_sub_agent": true,
+      "position": { "x": 800, "y": 350 }
+    },
+    {
+      "id": "summarizer_agent",
+      "type": "Agent",
+      "label": "Summarizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e82cd6d0dcaec1119e7b",
+      "position": { "x": 700, "y": 200 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Results Output",
+      "nodeCategory": "end",
+      "position": { "x": 900, "y": 200 }
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "initialization_agent" },
+    { "source": "initialization_agent", "target": "campaign_coordinator" },
+    { "source": "campaign_coordinator", "target": "voice_collection" },
+    { "source": "campaign_coordinator", "target": "compliance_monitor" },
+    { "source": "campaign_coordinator", "target": "sentiment_analyzer" },
+    { "source": "campaign_coordinator", "target": "summarizer_agent" },
+    { "source": "summarizer_agent", "target": "output_node" }
+  ],
+  "agents": [
+    {
+      "agent_id": "6971e78ad6d0dcaec1119e4d",
+      "name": "Initialization Agent",
+      "type": "independent",
+      "description": "Fetches due/overdue lists from CRM, applies eligibility checks (time8AM-7PM, frequency cap, DND, exclusions), assigns collection personas based on DPD risk levels",
+      "trigger": "Initialize Collection Run on Dashboard",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["CRM/LMS API"]
+    },
+    {
+      "agent_id": "6971e80ed6d0dcaec1119e74",
+      "name": "Campaign Coordinator Manager",
+      "type": "manager",
+      "description": "Orchestrates voice collection workflow, coordinates monitoring agents, aggregates call outcomes and flags for review",
+      "trigger": "Start Campaign on Campaign Screen",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6971e7a8d6d0dcaec1119e55",
+        "6971e7c5d6d0dcaec1119e5d",
+        "6971e7e21d92f5e2dd22c48a"
+      ]
+    },
+    {
+      "agent_id": "6971e7a8d6d0dcaec1119e55",
+      "name": "Voice Collection Agent",
+      "type": "sub-agent",
+      "description": "Executes outbound calls via Twilio, performs RPC verification, conducts dynamic negotiation, captures PTP commitments, triggers payment links, self-terminates calls on detecting compliance violations per system prompt",
+      "trigger": "Auto (via Manager)",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": ["Twilio API"]
+    },
+    {
+      "agent_id": "6971e7c5d6d0dcaec1119e5d",
+      "name": "Compliance Monitor Agent",
+      "type": "sub-agent",
+      "description": "Reviews call transcript for Mini-Miranda compliance, harassment indicators, PII exposure; flags violations for post-call review without real-time intervention",
+      "trigger": "Auto (via Manager)",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.1,
+      "top_p": 1,
+      "tools": []
+    },
+    {
+      "agent_id": "6971e7e21d92f5e2dd22c48a",
+      "name": "Sentiment Analyzer Agent",
+      "type": "sub-agent",
+      "description": "Analyzes customer sentiment and tone; labels mood (Cooperative/Hostile/Distressed/Confused); flags vulnerability indicators and high-risk behaviors",
+      "trigger": "Auto (via Manager)",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": []
+    },
+    {
+      "agent_id": "6971e82cd6d0dcaec1119e7b",
+      "name": "Summarizer Agent",
+      "type": "independent",
+      "description": "Extracts disposition codes, PTP details, delinquency reasons from transcripts; structures data and pushes updates to CRM; schedules callback tasks",
+      "trigger": "Process Results on Results Screen",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["CRM/LMS API"]
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-22T00:00:00Z",
+    "total_agents": 6,
+    "manager_agents": 1,
+    "sub_agents": 3,
+    "independent_agents": 2,
+    "compliance_standard": "RBI India Debt Collection Guidelines"
+  }
+}

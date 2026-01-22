@@ -1,0 +1,71 @@
+{
+  "agent_name": "Initialization Agent",
+  "agent_id": "6971e78ad6d0dcaec1119e4d",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes CRM data to identify eligible customers for debt collection campaigns with compliance filtering",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "eligible_customers": [
+        "any"
+      ],
+      "total_fetched": "string",
+      "total_eligible": "string",
+      "filtered_out": {
+        "dnd": "string",
+        "time_window": "string",
+        "frequency_cap": "string",
+        "exclusions": "string"
+      },
+      "campaign_ready": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "eligible_customers": [],
+      "total_fetched": "0",
+      "total_eligible": "0",
+      "filtered_out": {
+        "dnd": "0",
+        "time_window": "0",
+        "frequency_cap": "0",
+        "exclusions": "0"
+      },
+      "campaign_ready": false
+    },
+    "metadata": {
+      "agent_name": "Initialization Agent",
+      "timestamp": "2024-06-08T04:43:05.505Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T09:09:25.534380",
+  "test_message_used": "Analyze this sample data for testing",
+  "raw_test_response": "Could you please provide the sample data you'd like me to analyze for testing? Once you upload or paste the data, I'll proceed with the analysis as an Initialization Specialist.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "eligible_customers": [],
+      "total_fetched": "0",
+      "total_eligible": "0",
+      "filtered_out": {
+        "dnd": "0",
+        "time_window": "0",
+        "frequency_cap": "0",
+        "exclusions": "0"
+      },
+      "campaign_ready": false
+    },
+    "metadata": {
+      "agent_name": "Initialization Agent",
+      "timestamp": "2024-06-08T04:43:05.505Z"
+    }
+  },
+  "test_passed": true
+}

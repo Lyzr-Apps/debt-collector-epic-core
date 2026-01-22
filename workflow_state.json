@@ -1,0 +1,57 @@
+{
+  "workflow_status": "complete",
+  "created_at": "2026-01-22T00:00:00Z",
+  "agents_created": 6,
+  "agents": {
+    "initialization_agent": {
+      "agent_id": "6971e78ad6d0dcaec1119e4d",
+      "name": "Initialization Agent",
+      "status": "active",
+      "type": "independent",
+      "schema_file": "response_schemas/initialization_agent_response.json"
+    },
+    "campaign_coordinator_manager": {
+      "agent_id": "6971e80ed6d0dcaec1119e74",
+      "name": "Campaign Coordinator Manager",
+      "status": "active",
+      "type": "manager",
+      "managed_agents": [
+        "6971e7a8d6d0dcaec1119e55",
+        "6971e7c5d6d0dcaec1119e5d",
+        "6971e7e21d92f5e2dd22c48a"
+      ],
+      "schema_file": "response_schemas/campaign_coordinator_manager_response.json"
+    },
+    "voice_collection_agent": {
+      "agent_id": "6971e7a8d6d0dcaec1119e55",
+      "name": "Voice Collection Agent",
+      "status": "active",
+      "type": "sub-agent",
+      "parent_manager": "6971e80ed6d0dcaec1119e74",
+      "schema_file": "response_schemas/voice_collection_agent_response.json"
+    },
+    "compliance_monitor_agent": {
+      "agent_id": "6971e7c5d6d0dcaec1119e5d",
+      "name": "Compliance Monitor Agent",
+      "status": "active",
+      "type": "sub-agent",
+      "parent_manager": "6971e80ed6d0dcaec1119e74",
+      "schema_file": "response_schemas/compliance_monitor_agent_response.json"
+    },
+    "sentiment_analyzer_agent": {
+      "agent_id": "6971e7e21d92f5e2dd22c48a",
+      "name": "Sentiment Analyzer Agent",
+      "status": "active",
+      "type": "sub-agent",
+      "parent_manager": "6971e80ed6d0dcaec1119e74",
+      "schema_file": "response_schemas/sentiment_analyzer_agent_response.json"
+    },
+    "summarizer_agent": {
+      "agent_id": "6971e82cd6d0dcaec1119e7b",
+      "name": "Summarizer Agent",
+      "status": "active",
+      "type": "independent",
+      "schema_file": "response_schemas/summarizer_agent_response.json"
+    }
+  }
+}

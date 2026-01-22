@@ -1,0 +1,38 @@
+{
+  "agent_name": "Sentiment Analyzer Agent",
+  "agent_id": "6971e7e21d92f5e2dd22c48a",
+  "test_message": "Analyze customer sentiment from transcript: 'Customer: I lost my job last month, I'm really struggling to make ends meet. I want to pay but I just don't have the money right now. Please give me some time.' Classify mood and flag vulnerability.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-22T09:09:44.900612",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "call_id": "auto-generated-001",
+      "customer_mood": "Distressed",
+      "mood_confidence": 0.95,
+      "sentiment_scores": {
+        "positive": 0.1,
+        "neutral": 0.15,
+        "negative": 0.75
+      },
+      "vulnerability_indicators": [
+        {
+          "type": "Financial hardship",
+          "severity": "High",
+          "description": "Customer reports job loss and inability to pay essential expenses."
+        }
+      ],
+      "high_risk_behaviors": [],
+      "emotional_trajectory": "Stable",
+      "recommended_approach": "Demonstrate empathy, provide information about hardship programs or payment deferrals, and avoid pressuring the customer. Offer additional support resources.",
+      "requires_special_handling": true
+    },
+    "metadata": {
+      "agent_name": "Sentiment Analyzer Agent",
+      "timestamp": "2024-06-14T16:55:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"call_id\": \"auto-generated-001\",\n    \"customer_mood\": \"Distressed\",\n    \"mood_confidence\": 0.95,\n    \"sentiment_scores\": {\n      \"positive\": 0.10,\n      \"neutral\": 0.15,\n      \"negative\": 0.75\n    },\n    \"vulnerability_indicators\": [\n      {\n        \"type\": \"Financial hardship\",\n        \"severity\": \"High\",\n        \"description\": \"Customer reports job loss and inability to pay essential expenses.\"\n      }\n    ],\n    \"high_risk_behaviors\": [],\n    \"emotional_trajectory\": \"Stable\",\n    \"recommended_approach\": \"Demonstrate empathy, provide information about hardship programs or payment deferrals, and avoid pressuring the customer. Offer additional support resources.\",\n    \"requires_special_handling\": true\n  },\n  \"metadata\": {\n    \"agent_name\": \"Sentiment Analyzer Agent\",\n    \"timestamp\": \"2024-06-14T16:55:00Z\"\n  }\n}"
+}

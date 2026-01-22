@@ -1,0 +1,15 @@
+{
+  "agent_name": "Campaign Coordinator Manager",
+  "agent_id": "6971e80ed6d0dcaec1119e74",
+  "test_message": "Start campaign for 5 eligible customers. Coordinate Voice Collection, Compliance Monitor, and Sentiment Analyzer agents for outbound calling.",
+  "expected_purpose": "manager",
+  "timestamp": "2026-01-22T09:09:27.682981",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"campaign_id\": \"CAMP_20240610_001\",\n    \"coordinated_agents\": [\n      {\n        \"agent\": \"Voice Collection Agent\",\n        \"status\": \"in_progress\",\n        \"calls_made\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Compliance Monitor Agent\",\n        \"status\": \"in_progress\",\n        \"violations_flagged\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Sentiment Analyzer Agent\",\n        \"status\": \"in_progress\",\n        \"analysis_complete\": false,\n        \"additional_data\": {}\n      }\n    ],\n    \"calls_initiated\": 5,\n    \"calls_completed\": 0,\n    \"workflow_status\": \"in_progress\",\n    \"flags_detected\": []\n  },\n  \"metadata\": {\n    \"agent_name\": \"Campaign Coordinator Manager\",\n    \"timestamp\": \"2024-06-10T00:00:00Z\"\n  }\n}\n```"
+  },
+  "raw_response": "```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"campaign_id\": \"CAMP_20240610_001\",\n    \"coordinated_agents\": [\n      {\n        \"agent\": \"Voice Collection Agent\",\n        \"status\": \"in_progress\",\n        \"calls_made\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Compliance Monitor Agent\",\n        \"status\": \"in_progress\",\n        \"violations_flagged\": 0,\n        \"additional_data\": {}\n      },\n      {\n        \"agent\": \"Sentiment Analyzer Agent\",\n        \"status\": \"in_progress\",\n        \"analysis_complete\": false,\n        \"additional_data\": {}\n      }\n    ],\n    \"calls_initiated\": 5,\n    \"calls_completed\": 0,\n    \"workflow_status\": \"in_progress\",\n    \"flags_detected\": []\n  },\n  \"metadata\": {\n    \"agent_name\": \"Campaign Coordinator Manager\",\n    \"timestamp\": \"2024-06-10T00:00:00Z\"\n  }\n}\n```"
+}
