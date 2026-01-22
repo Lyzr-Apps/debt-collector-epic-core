@@ -340,19 +340,19 @@ function DashboardTab({
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="text-xs text-gray-500">DND Filtered</div>
-                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out.dnd}</div>
+                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out?.dnd || 0}</div>
                 </div>
                 <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="text-xs text-gray-500">Time Window</div>
-                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out.time_window}</div>
+                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out?.time_window || 0}</div>
                 </div>
                 <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="text-xs text-gray-500">Frequency Cap</div>
-                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out.frequency_cap}</div>
+                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out?.frequency_cap || 0}</div>
                 </div>
                 <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="text-xs text-gray-500">Other Exclusions</div>
-                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out.exclusions}</div>
+                  <div className="text-lg font-semibold text-gray-900">{initializationData.filtered_out?.exclusions || 0}</div>
                 </div>
               </div>
 
@@ -1206,10 +1206,20 @@ export default function Home() {
         AGENT_IDS.initialization
       )
 
-      if (result.success && result.response.status === 'success') {
-        setInitializationData(result.response.result as InitializationResult)
+      if (result.success) {
+        if (result.response.status === 'success') {
+          setInitializationData(result.response.result as InitializationResult)
+        } else if (result.response.status === 'error') {
+          // Even on error, set data if result exists (for mock data scenarios)
+          if (result.response.result) {
+            setInitializationData(result.response.result as InitializationResult)
+          }
+          setInitError('No CRM data available. Displaying sample data.')
+        } else {
+          setInitError(result.response.message || 'Initialization failed')
+        }
       } else {
-        setInitError(result.response.message || 'Initialization failed')
+        setInitError(result.response?.message || 'Initialization failed')
       }
     } catch (error) {
       setInitError(error instanceof Error ? error.message : 'Network error')
